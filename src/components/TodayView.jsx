@@ -1,9 +1,9 @@
-import { Share2, ShoppingCart, MessageCircle, ExternalLink, ClipboardList, Moon, Scissors } from 'lucide-react'
+import { ShoppingCart, MessageCircle, ExternalLink, ClipboardList, Moon, Scissors } from 'lucide-react'
 import { MENUS } from '../data/menus.js'
 import { SHOPPING } from '../data/shopping.js'
 import { CB_WEEKEND } from '../data/cbRecipes.js'
 import { LUNCH_PEOPLE, DINNER_ALWAYS } from '../data/people.js'
-import { getTomorrow, nightBeforeTasks, buildEmpleadasMessage } from '../utils/menuUtils.js'
+import { getTomorrow, nightBeforeTasks } from '../utils/menuUtils.js'
 import { getCurrentWeekAndDay, getTodayDateString, isFriday, isMonday } from '../utils/dateUtils.js'
 import { mondayOf, mxYMD } from '../utils/weekCalc.js'
 import { loadEscuela, adviceForAdri } from '../utils/escuela.js'
@@ -147,7 +147,6 @@ export default function TodayView() {
   const { comida, cena } = todayMenu
   const escuela = loadEscuela(mondayOf(mxYMD()))
   const adri = cena ? adviceForAdri(escuela, dayName, cena) : null
-  const empleadasMsg = buildEmpleadasMessage(todayMenu, LUNCH_PEOPLE)
 
   return (
     <div className="pb-6">
@@ -219,11 +218,6 @@ export default function TodayView() {
                   Receta: {comida.receta.nombre} →
                 </a>
               )}
-              <a href={`https://wa.me/?text=${encodeURIComponent(empleadasMsg)}`} target="_blank" rel="noopener noreferrer"
-                className="flex items-center gap-2 bg-green-500 hover:bg-green-600 text-white text-sm font-medium px-4 py-2 rounded-lg w-full justify-center transition-colors">
-                <Share2 className="w-4 h-4" />
-                Mandar instrucciones a Yola
-              </a>
             </div>
           </div>
         )}
@@ -232,7 +226,7 @@ export default function TodayView() {
         {cena && (
           <div className="bg-white border border-gray-200 rounded-xl shadow-sm overflow-hidden">
             <div className="bg-indigo-50 px-4 py-2 border-b border-gray-200 flex items-center justify-between">
-              <p className="text-xs font-semibold text-indigo-700 uppercase tracking-wide">Cena</p>
+              <p className="text-xs font-semibold text-indigo-700 uppercase tracking-wide">{cena.especial ? 'Cena especial de viernes · en familia ✨' : 'Cena rápida'}</p>
               {cena.receta && (
                 <span className="text-[10px] font-semibold bg-indigo-600 text-white px-2 py-0.5 rounded-full">
                   {cena.receta.fuente === 'Bimby' ? '🤖 Bimby' : '🌿 Cucina Botanica'}

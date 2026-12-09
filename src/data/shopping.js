@@ -69,6 +69,7 @@ export const SHOPPING = {
     // Despensa mensual (solo S1)
     { categoria: 'Despensa (cada mes)', articulo: 'Harina de trigo 00', cantidad: '1 kg', precio: 25 },
     { categoria: 'Despensa (cada mes)', articulo: 'Farro', cantidad: '1 kg', precio: 184 },
+    { categoria: 'Despensa (cada 3 sem)', articulo: 'Viernes especial: jengibre, ajonjolí, miel, soya baja en sal, arroz jazmín', cantidad: '1 de cada uno', precio: 180 },
   ],
 
   2: [
@@ -125,6 +126,7 @@ export const SHOPPING = {
     { categoria: 'Tortillas y Pan', articulo: 'Pan de caja integral (para la crema)', cantidad: '1 paquete', precio: 60 },
     { categoria: 'Huevos / Lácteos', articulo: 'Queso parmesano', cantidad: '200 g', precio: 120 },
     { categoria: 'Huevos / Lácteos', articulo: 'Harina de almendra (pancakes)', cantidad: '500 g', precio: 180 },
+    { categoria: 'Verduras', articulo: 'Viernes especial: col morada, cilantro, aguacate extra', cantidad: '1 col, 1 manojo, 2 aguacates', precio: 70 },
   ],
 
   3: [

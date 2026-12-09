@@ -7,7 +7,8 @@
 //   (Yola cocina el doble y aparta) + un cereal (quinoa, farro, cuscús, cebada, arroz integral)
 //   + ensalada (jitomate y pepino en medias lunas finas, zanahoria con pelador) o una verdura
 //   que Yola deja lista a la hora de la comida (`prep`).
-// - Viernes en la cena: salmón (Yola y Mari no lo comen).
+// - Lunes a jueves la cena es rápida. Viernes en la cena: salmón en una receta más elaborada
+//   que cocinamos en familia (Yola y Mari no lo comen).
 // - Carne roja máximo 1 vez por semana.
 // - Proteínas preferidas: frijoles negros, lentejas y pollo. Las lentejas nunca "a la vista"
 //   (tortitas, albóndigas, ragù): a Adri no le gustan enteras.
@@ -130,17 +131,16 @@ export const MENUS = {
         remojo: true,
       },
       cena: {
-        nombre: 'Salmón con papas y calabacitas',
-        descripcion: 'Filetes de salmón con papas y calabacitas, todo en el Bimby. (Pescado de la semana)',
-        plato: { carbo: 'Papas', proteina: 'Salmón', verdura: 'Calabacitas' },
+        nombre: 'Viernes especial: salmón teriyaki casero con arroz jazmín, brócoli y ajonjolí',
+        descripcion: 'Salmón glaseado al horno con teriyaki casero (salsa de soya baja en sal, miel, jengibre y ajo), arroz jazmín, brócoli salteado y ajonjolí tostado. Lo cocinamos en familia. (Pescado de la semana)',
+        plato: { carbo: 'Arroz jazmín', proteina: 'Salmón', verdura: 'Brócoli, cebollín' },
         proteina: 'pescado',
-        receta: { fuente: 'Bimby', nombre: 'Filetti di salmone con patate e zucchine', link: 'https://cookidoo.it/recipes/recipe/it-IT/r802475' },
+        especial: true,
         prep: [
-          'Pelar y cortar en trozos 500 g de papas',
-          'Lavar y cortar 2 calabacitas',
           'Revisar que el salmón esté descongelado y sin espinas',
+          'Lavar el brócoli y cortarlo en floretes',
         ],
-        franci: 'Revisar bien las espinas del salmón',
+        franci: 'Su pedacito sin glaseado (la soya tiene sal) y sin espinas',
       },
     },
   },
@@ -231,17 +231,16 @@ export const MENUS = {
         paraAdri: POLLO_SIN_SALSA,
       },
       cena: {
-        nombre: 'Salmón al vapor con puré de brócoli y papas',
-        descripcion: 'Salmón al vapor con puré de brócoli y papas, todo en el Bimby. (Pescado de la semana)',
-        plato: { carbo: 'Papas', proteina: 'Salmón', verdura: 'Brócoli' },
+        nombre: 'Viernes especial: tacos de salmón a la plancha con col morada, aguacate y salsa de yogurt',
+        descripcion: 'Salmón a la plancha con limón y comino, desmenuzado en tortillas de maíz, con col morada y zanahoria en juliana, aguacate y salsa de yogurt con limón y cilantro. Lo armamos en la mesa. (Pescado de la semana)',
+        plato: { carbo: 'Tortillas', proteina: 'Salmón', verdura: 'Col morada, zanahoria, aguacate' },
         proteina: 'pescado',
-        receta: { fuente: 'Bimby', nombre: 'Salmone con purea di broccoli e patate', link: 'https://cookidoo.it/recipes/recipe/it-IT/r829531' },
+        especial: true,
         prep: [
-          'Lavar el brócoli y cortarlo en floretes',
-          'Pelar y cortar en trozos 3 papas',
           'Revisar que el salmón esté descongelado y sin espinas',
+          'Cortar la col morada y la zanahoria en juliana fina, guardar en un tóper',
         ],
-        franci: 'Revisar bien las espinas del salmón',
+        franci: 'Salmón desmenuzado sin espinas con aguacate',
       },
     },
   },
@@ -339,15 +338,15 @@ export const MENUS = {
         remojo: true,
       },
       cena: {
-        nombre: 'Salmón al Varoma con verduras y arroz',
-        descripcion: 'Filetes de salmón al vapor con verduras, todo en el Bimby. Con arroz. (Pescado de la semana)',
-        plato: { carbo: 'Arroz', proteina: 'Salmón', verdura: 'Zanahoria, calabacita, brócoli' },
+        nombre: 'Viernes especial: salmón en costra de albahaca y romero con papas al horno y calabacitas',
+        descripcion: 'Salmón al horno con costra de pan molido, albahaca, romero, limón y aceite de oliva. Papas al romero y calabacitas al horno. Lo cocinamos en familia. (Pescado de la semana)',
+        plato: { carbo: 'Papas', proteina: 'Salmón', verdura: 'Calabacitas' },
         proteina: 'pescado',
-        receta: { fuente: 'Bimby', nombre: 'Filetti di salmone al Varoma con contorno di verdure', link: 'https://cookidoo.it/recipes/recipe/it-IT/r655277' },
+        especial: true,
         prep: [
-          'Lavar y cortar 2 zanahorias, 1 calabacita y unos floretes de brócoli',
-          'Lavar el arroz',
           'Revisar que el salmón esté descongelado y sin espinas',
+          'Lavar y cortar en gajos 6 papas, guardar en agua en el refri',
+          'Lavar la albahaca y el romero',
         ],
         franci: 'Revisar bien las espinas del salmón',
       },
