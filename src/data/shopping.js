@@ -5,9 +5,9 @@
 export const SHOPPING = {
   1: [
     // Carne / Pescado
-    { categoria: 'Carne / Pescado', articulo: 'Pechuga de pollo molida (albóndigas)', cantidad: '600 g', precio: 120 },
-    { categoria: 'Carne / Pescado', articulo: 'Pollo en piezas (salsa verde, apartar para Adri)', cantidad: '1.5 kg', precio: 150 },
-    { categoria: 'Carne / Pescado', articulo: 'Pechuga de pollo para milanesa', cantidad: '600 g', precio: 110 },
+    { categoria: 'Carne / Pescado', articulo: 'Pollo en piezas (al horno, el doble para la cena)', cantidad: '2.5 kg', precio: 250 },
+    { categoria: 'Carne / Pescado', articulo: 'Carne molida de res (picadillo, el doble para la cena)', cantidad: '1 kg', precio: 190 },
+    { categoria: 'Carne / Pescado', articulo: 'Pechuga de pollo para milanesa (el doble para la cena)', cantidad: '1.2 kg', precio: 220 },
     { categoria: 'Carne / Pescado', articulo: 'Salmón en filetes (viernes)', cantidad: '500 g', precio: 300 },
     // Huevos / Lácteos
     { categoria: 'Huevos / Lácteos', articulo: 'Huevos Murlota', cantidad: '3 cajas (3 docenas) — pancakes diarios', precio: 285 },
@@ -17,6 +17,7 @@ export const SHOPPING = {
     { categoria: 'Huevos / Lácteos', articulo: 'Queso oaxaca La Huaxtequita', cantidad: '1/2 kg', precio: 110 },
     // Cereales
     { categoria: 'Cereales', articulo: 'Arroz blanco', cantidad: '2 kg', precio: 50 },
+    { categoria: 'Cereales', articulo: 'Quinoa · Cuscús · Cebada perla (cenas)', cantidad: '500 g de cada uno', precio: 190 },
     { categoria: 'Cereales', articulo: 'Granola Dasavena Chocolate', cantidad: '1 bolsa 500g', precio: 120 },
     // Legumbres
     { categoria: 'Legumbres', articulo: 'Frijoles negros secos', cantidad: '1.5 kg', precio: 60 },
@@ -49,8 +50,8 @@ export const SHOPPING = {
     // Tortillas
     { categoria: 'Tortillas y Pan', articulo: 'Tortillas de maíz frescas', cantidad: '1 kg', precio: 25 },
     { categoria: 'Verduras', articulo: 'Pepino', cantidad: '3 piezas', precio: 15 },
-    { categoria: 'Verduras', articulo: 'Camote', cantidad: '2 piezas', precio: 20 },
-    { categoria: 'Verduras', articulo: 'Pimiento', cantidad: '1 pieza', precio: 15 },
+    { categoria: 'Verduras', articulo: 'Pepino (ensaladas de la cena)', cantidad: '6 piezas', precio: 30 },
+    { categoria: 'Verduras', articulo: 'Pimientos (rellenos)', cantidad: '4 piezas', precio: 60 },
     { categoria: 'Tortillas y Pan', articulo: 'Pan molido (milanesa)', cantidad: '250 g', precio: 20 },
     { categoria: 'Verduras', articulo: 'Apio', cantidad: '1 manojo', precio: 20 },
     { categoria: 'Verduras', articulo: 'Nopales', cantidad: '10 piezas', precio: 25 },
@@ -72,9 +73,9 @@ export const SHOPPING = {
 
   2: [
     // Carne / Pescado
-    { categoria: 'Carne / Pescado', articulo: 'Pollo entero (al horno)', cantidad: '1 pieza (2 kg)', precio: 200 },
-    { categoria: 'Carne / Pescado', articulo: 'Pechuga de pollo (tacos y Varoma)', cantidad: '1.5 kg', precio: 210 },
-    { categoria: 'Carne / Pescado', articulo: 'Bistec de res', cantidad: '600 g', precio: 150 },
+    { categoria: 'Carne / Pescado', articulo: 'Pollo en piezas (salsa verde, apartar sin salsa para Adri)', cantidad: '1.5 kg', precio: 150 },
+    { categoria: 'Carne / Pescado', articulo: 'Pechuga de pollo (tacos, el doble para la cena)', cantidad: '1.5 kg', precio: 210 },
+    { categoria: 'Carne / Pescado', articulo: 'Bistec de res (el doble para la cena)', cantidad: '1.2 kg', precio: 300 },
     { categoria: 'Carne / Pescado', articulo: 'Salmón en filetes (viernes)', cantidad: '500 g', precio: 300 },
     // Huevos / Lácteos
     { categoria: 'Huevos / Lácteos', articulo: 'Huevos Murlota', cantidad: '3 cajas (3 docenas) — pancakes diarios', precio: 285 },
@@ -84,11 +85,12 @@ export const SHOPPING = {
     { categoria: 'Huevos / Lácteos', articulo: 'Queso oaxaca La Huaxtequita', cantidad: '1/2 kg', precio: 110 },
     // Cereales
     { categoria: 'Cereales', articulo: 'Arroz blanco', cantidad: '2 kg', precio: 50 },
+    { categoria: 'Cereales', articulo: 'Quinoa · Farro · Arroz integral · Cuscús (cenas)', cantidad: '500 g de cada uno', precio: 250 },
     { categoria: 'Cereales', articulo: 'Granola Dasavena Chocolate', cantidad: '1 bolsa 500g', precio: 120 },
     // Legumbres
     { categoria: 'Legumbres', articulo: 'Frijoles negros secos', cantidad: '1 kg', precio: 40 },
     { categoria: 'Legumbres', articulo: 'Lentejas', cantidad: '1 kg', precio: 45 },
-    { categoria: 'Legumbres', articulo: 'Garbanzos secos', cantidad: '500 g', precio: 30 },
+    { categoria: 'Verduras', articulo: 'Elote (tortitas de frijol)', cantidad: '3 piezas', precio: 25 },
     // Verduras
     { categoria: 'Verduras', articulo: 'Zanahorias', cantidad: '10 piezas', precio: 30 },
     { categoria: 'Verduras', articulo: 'Calabacitas', cantidad: '10 piezas', precio: 45 },
@@ -119,7 +121,7 @@ export const SHOPPING = {
     { categoria: 'Tortillas y Pan', articulo: 'Tortillas de maíz frescas', cantidad: '1 kg', precio: 25 },
     { categoria: 'Verduras', articulo: 'Apio', cantidad: '1 manojo', precio: 20 },
     { categoria: 'Verduras', articulo: 'Pimiento rojo', cantidad: '1 pieza', precio: 15 },
-    { categoria: 'Verduras', articulo: 'Camote', cantidad: '3 piezas', precio: 30 },
+    { categoria: 'Verduras', articulo: 'Pepino (ensaladas de la cena)', cantidad: '6 piezas', precio: 30 },
     { categoria: 'Tortillas y Pan', articulo: 'Pan de caja integral (para la crema)', cantidad: '1 paquete', precio: 60 },
     { categoria: 'Huevos / Lácteos', articulo: 'Queso parmesano', cantidad: '200 g', precio: 120 },
     { categoria: 'Huevos / Lácteos', articulo: 'Harina de almendra (pancakes)', cantidad: '500 g', precio: 180 },
@@ -127,8 +129,8 @@ export const SHOPPING = {
 
   3: [
     // Carne / Pescado
-    { categoria: 'Carne / Pescado', articulo: 'Pechuga de pollo (arroz y salteado)', cantidad: '1.2 kg', precio: 170 },
-    { categoria: 'Carne / Pescado', articulo: 'Pollo en piezas (jardinera, apartar para Adri)', cantidad: '1.5 kg', precio: 150 },
+    { categoria: 'Cereales', articulo: 'Quinoa · Farro (cenas)', cantidad: '500 g de cada uno', precio: 160 },
+    { categoria: 'Verduras', articulo: 'Berenjena (viernes y salteado)', cantidad: '2 piezas', precio: 40 },
     { categoria: 'Carne / Pescado', articulo: 'Chambarete de res con hueso', cantidad: '800 g', precio: 100 },
     { categoria: 'Carne / Pescado', articulo: 'Salmón en filetes (viernes)', cantidad: '500 g', precio: 300 },
     // Huevos / Lácteos
@@ -139,6 +141,7 @@ export const SHOPPING = {
     { categoria: 'Huevos / Lácteos', articulo: 'Queso oaxaca La Huaxtequita', cantidad: '1/2 kg', precio: 110 },
     // Cereales
     { categoria: 'Cereales', articulo: 'Arroz blanco', cantidad: '2 kg', precio: 50 },
+    { categoria: 'Huevos / Lácteos', articulo: 'Queso panela extra (jueves)', cantidad: '1/2 kg', precio: 60 },
     { categoria: 'Cereales', articulo: 'Granola Dasavena Chocolate', cantidad: '1 bolsa 500g', precio: 120 },
     // Legumbres
     { categoria: 'Legumbres', articulo: 'Frijoles negros secos', cantidad: '1 kg', precio: 40 },
@@ -198,7 +201,6 @@ export const PANTRY = [
   // Legumbres Secas
   { categoria: 'Legumbres Secas', articulo: 'Frijoles negros', cantidad: '1 kg', precio: 40 },
   { categoria: 'Legumbres Secas', articulo: 'Frijoles pintos / bayos', cantidad: '1 kg', precio: 35 },
-  { categoria: 'Legumbres Secas', articulo: 'Garbanzos secos', cantidad: '500 g', precio: 30 },
   { categoria: 'Legumbres Secas', articulo: 'Lentejas', cantidad: '1 kg', precio: 45 },
   { categoria: 'Legumbres Secas', articulo: 'Chícharos congelados', cantidad: '1 kg', precio: 40 },
   // Conservas

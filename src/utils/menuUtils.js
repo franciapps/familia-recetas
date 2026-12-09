@@ -58,7 +58,7 @@ export function buildMorningMessage(menuDay) {
   if (cena) lines.push(`Cena: ${cena.nombre}${cena.receta ? ` (${cena.receta.fuente})` : ''}`)
   if (comida?.paraAdri) lines.push(`🎒 ${comida.paraAdri}`)
   if (cena?.prep?.length) {
-    lines.push('Dejar listo para la cena:')
+    lines.push('Al hacer la comida, dejar listo para la cena:')
     cena.prep.forEach(p => lines.push(`• ${p}`))
   }
   return lines.join('\n')
@@ -75,7 +75,7 @@ export function buildEmpleadasMessage(menuDay, lunchPeople) {
     if (comida.paraAdri) parts.push(`🎒 *Para Adri:* ${comida.paraAdri}`)
   }
   if (cena?.prep?.length) {
-    parts.push(`*Para la cena, por favor dejar listo (lavado, cortado y tapado en el refri):*\n${cena.prep.map(p => `• ${p}`).join('\n')}`)
+    parts.push(`*Al hacer la comida, dejar listo para la cena (${cena.nombre}):*\n${cena.prep.map(p => `• ${p}`).join('\n')}`)
   }
   parts.push('Cocinar con poquita sal. ¡Gracias! 🙏')
   return parts.join('\n\n')

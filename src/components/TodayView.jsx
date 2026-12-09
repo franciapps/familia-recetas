@@ -201,6 +201,17 @@ export default function TodayView() {
               {comida.paraAdri && (
                 <p className="mb-3 text-sm bg-amber-50 border border-amber-200 text-amber-900 rounded-lg p-2">🎒 {comida.paraAdri}</p>
               )}
+              {cena?.prep?.length > 0 && (
+                <div className="mb-3 bg-amber-50 border-2 border-amber-300 rounded-lg p-3">
+                  <p className="text-xs font-bold text-amber-800 uppercase tracking-wide mb-1 flex items-center gap-1">
+                    <Scissors className="w-3 h-3" /> Al hacer la comida, dejar listo para la cena
+                  </p>
+                  <p className="text-xs text-amber-700 mb-1">Cena: {cena.nombre}</p>
+                  <ul className="text-sm text-amber-900 space-y-0.5">
+                    {cena.prep.map((p) => <li key={p}>☐ {p}</li>)}
+                  </ul>
+                </div>
+              )}
               {comida.receta && (
                 <a href={comida.receta.link} target="_blank" rel="noopener noreferrer"
                   className="mb-3 flex items-center gap-2 text-emerald-700 text-sm font-medium hover:underline">
@@ -242,14 +253,7 @@ export default function TodayView() {
               )}
 
               {cena.prep?.length > 0 && (
-                <div className="mb-3 bg-amber-50 border border-amber-200 rounded-lg p-3">
-                  <p className="text-xs font-semibold text-amber-800 uppercase tracking-wide mb-1 flex items-center gap-1">
-                    <Scissors className="w-3 h-3" /> Dejar listo en la mañana
-                  </p>
-                  <ul className="text-sm text-amber-900 space-y-0.5">
-                    {cena.prep.map((p) => <li key={p}>☐ {p}</li>)}
-                  </ul>
-                </div>
+                <p className="mb-3 text-xs text-gray-500">✅ Yola lo deja listo al hacer la comida (ver arriba).</p>
               )}
 
               <People label="Cenan:" people={DINNER_ALWAYS} color="bg-indigo-100 text-indigo-800" />

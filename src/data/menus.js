@@ -2,133 +2,129 @@
 //
 // Reglas:
 // - Cada comida y cena tiene carbohidrato + proteína + verdura (campo `plato`).
-// - Carne roja máximo 1 vez por semana, en la comida.
-// - Pescado siempre el viernes en la cena (Yola y Mari no lo comen). El viernes la comida es de legumbres.
-// - Si la comida es de pollo o res, la cena es ligera y vegetariana; si la comida es de legumbres,
-//   la cena puede llevar pollo.
-// - Cuando la comida lleva salsa, se aparta pollo sin salsa para la cena de Adri (`paraAdri`).
-// - Proteínas preferidas: frijoles negros, lentejas y pollo. Las lentejas nunca "a la vista":
-//   en tortitas, albóndigas, ragù o crema (a Adri no le gustan enteras).
-// - Nada de huevo como proteína principal: ya lo comemos todos los días en el desayuno.
-// - Comida: la cocina Yola. Cena: rápida, Bimby o Cucina Botanica,
-//   con la verdura ya lavada y cortada por la mañana (`prep`).
+// - La comida la cocina Yola y es un plato completo (no solo frijoles de olla).
+// - La cena de lunes a jueves NO lleva una proteína nueva: es la misma proteína de la comida
+//   (Yola cocina el doble y aparta) + un cereal (quinoa, farro, cuscús, cebada, arroz integral)
+//   + ensalada (jitomate y pepino en medias lunas finas, zanahoria con pelador) o una verdura
+//   que Yola deja lista a la hora de la comida (`prep`).
+// - Viernes en la cena: salmón (Yola y Mari no lo comen).
+// - Carne roja máximo 1 vez por semana.
+// - Proteínas preferidas: frijoles negros, lentejas y pollo. Las lentejas nunca "a la vista"
+//   (tortitas, albóndigas, ragù): a Adri no le gustan enteras.
+// - Cuando el pollo lleva salsa, se aparta pollo sin salsa para Adri (`paraAdri`).
+// - Nada de huevo como proteína principal, nada de camote, garbanzos ni plátano macho.
 //
 // Campos:
-// proteina: 'pollo' | 'pescado' | 'res' | 'legumbres' | 'queso' — se usa para las alertas
-// legumbre: 'frijoles' | 'lentejas' | 'garbanzos' | 'chicharos'
+// proteina: 'pollo' | 'pescado' | 'res' | 'legumbres' | 'queso' — se usa para avisos y para Adri
+// legumbre: 'frijoles' | 'lentejas'
 // remojo: true = poner en remojo la noche anterior
-// sobrante: true = es comida de un día anterior, no hay que descongelar
+// sobrante: true = la proteína ya está cocinada (no hay que descongelar)
 // receta: { fuente: 'Bimby' | 'Cucina Botanica', nombre, link }
-// prep: lo que la empleada deja listo en la mañana para cocinar la cena rápido
-// paraAdri (comida): lo que la empleada aparta para la cena de Adri
-// adri (cena): qué cena Adri cuando no come lo mismo; proteinaAdri: su proteína esa noche
+// prep (cena): lo que Yola deja listo para la cena AL HACER LA COMIDA
+// paraAdri (comida): lo que Yola aparta para Adri
 // franci: indicación especial para Franci (1 año)
 
-const POLLO_SIN_SALSA = 'Apartar 1 pieza de pollo SIN salsa (o deshebrado sin salsa) para la cena de Adri'
+const POLLO_SIN_SALSA = 'Apartar pollo SIN salsa para Adri (para la cena)'
+
+const ENSALADA = 'Ensalada: jitomate y pepino en medias lunas finas, zanahoria en tiras con el pelador. En un tóper en el refri, sin aliñar'
+const ENSALADA_PLATO = 'Ensalada de jitomate, pepino y zanahoria'
+
+const cocer = (grano) => `Cocer ${grano} (2 tazas en seco), dejar enfriar y guardar tapado en el refri`
+
+// Cena "de sobras": cereal + la proteína de la comida + ensalada o verdura dejada lista
+function cena({ nombre, descripcion, grano, granoPrep, proteinaTxt, verdura, proteina, legumbre, apartar, extraPrep = [], ensalada = true, franci }) {
+  return {
+    nombre,
+    descripcion,
+    plato: { carbo: grano, proteina: proteinaTxt, verdura: ensalada ? ENSALADA_PLATO : verdura },
+    proteina,
+    ...(legumbre ? { legumbre } : {}),
+    sobrante: true,
+    prep: [apartar, cocer(granoPrep || grano.toLowerCase()), ...(ensalada ? [ENSALADA] : []), ...extraPrep],
+    ...(franci ? { franci } : {}),
+  }
+}
 
 export const MENUS = {
   1: {
     Lunes: {
       comida: {
-        nombre: 'Frijoles negros de olla con arroz y calabacitas a la mexicana',
-        descripcion: 'Frijoles negros de olla con epazote, arroz blanco, calabacitas guisadas con jitomate y cebolla, tortillas. Cocinar doble de frijoles: se usan el martes en la cena.',
-        plato: { carbo: 'Arroz y tortillas', proteina: 'Frijoles negros', verdura: 'Calabacitas, jitomate' },
-        proteina: 'legumbres',
+        nombre: 'Pollo al horno con romero, papas y zanahorias + frijoles de olla',
+        descripcion: 'Piezas de pollo al horno con romero, ajo y limón, con papas y zanahorias asadas. Frijoles negros de olla con epazote. Tortillas.',
+        plato: { carbo: 'Papas, tortillas', proteina: 'Pollo + frijoles negros', verdura: 'Zanahorias' },
+        proteina: 'pollo',
         legumbre: 'frijoles',
         remojo: true,
       },
-      cena: {
-        nombre: 'Albóndigas de pollo al Varoma con arroz y zanahorias',
-        descripcion: 'Albóndigas de pollo al vapor en salsa suave, con arroz y zanahorias al vapor, en el Bimby.',
-        plato: { carbo: 'Arroz', proteina: 'Pollo', verdura: 'Zanahorias' },
+      cena: cena({
+        nombre: 'Quinoa con pollo deshebrado, frijoles y ensalada',
+        descripcion: 'Bowl: quinoa, el pollo de la comida deshebrado, frijoles negros y ensalada. Aliñar con limón y aceite de oliva.',
+        grano: 'Quinoa',
+        proteinaTxt: 'Pollo + frijoles (de la comida)',
         proteina: 'pollo',
-        receta: { fuente: 'Bimby', nombre: 'Polpette di pollo al Varoma in salsa delicata', link: 'https://cookidoo.it/recipes/recipe/it-IT/r338925' },
-        prep: [
-          'Revisar que la pechuga molida esté descongelada',
-          'Pelar y cortar en bastones 4 zanahorias',
-          'Lavar el arroz',
-        ],
-      },
+        apartar: 'Hornear el doble de pollo: apartar 4 piezas y 1 taza de frijoles para la cena',
+      }),
     },
     Martes: {
       comida: {
-        nombre: 'Tortitas de lentejas en caldillo de jitomate',
-        descripcion: 'Tortitas de lentejas (lentejas cocidas machacadas con cebolla y pan molido) en caldillo de jitomate. Con arroz y calabacitas. Cocer doble de lentejas: el miércoles se usan en la cena.',
-        plato: { carbo: 'Arroz', proteina: 'Lentejas', verdura: 'Calabacitas, jitomate' },
+        nombre: 'Albóndigas de lentejas en salsa de jitomate con arroz y ejotes',
+        descripcion: 'Albóndigas de lentejas (no se ven las lentejas) en salsa suave de jitomate. Arroz blanco y ejotes al vapor.',
+        plato: { carbo: 'Arroz', proteina: 'Lentejas', verdura: 'Ejotes, jitomate' },
         proteina: 'legumbres',
         legumbre: 'lentejas',
         remojo: true,
+        receta: { fuente: 'Cucina Botanica', nombre: 'Polpette di lenticchie al sugo', link: 'https://www.cucinabotanica.com/ricette/polpette-di-lenticchie-al-sugo/' },
       },
-      cena: {
-        nombre: 'Quesadillas de frijoles negros con ensalada',
-        descripcion: 'Tortillas con frijoles negros del lunes y queso oaxaca. Ensalada de jitomate, pepino y aguacate.',
-        plato: { carbo: 'Tortillas', proteina: 'Frijoles negros + queso', verdura: 'Jitomate, pepino, aguacate' },
+      cena: cena({
+        nombre: 'Farro con albóndigas de lentejas y calabacitas salteadas',
+        descripcion: 'Farro con las albóndigas de lentejas de la comida en su salsa, y calabacitas salteadas con ajo.',
+        grano: 'Farro',
+        proteinaTxt: 'Albóndigas de lentejas (de la comida)',
+        verdura: 'Calabacitas salteadas',
         proteina: 'legumbres',
-        legumbre: 'frijoles',
-        sobrante: true,
-        prep: [
-          'Machacar los frijoles negros que sobraron del lunes',
-          'Rallar el queso oaxaca',
-          'Lavar y cortar jitomate y pepino, dejar en un tóper en el refri',
-        ],
-      },
+        legumbre: 'lentejas',
+        ensalada: false,
+        apartar: 'Hacer el doble de albóndigas: apartar la mitad con un poco de salsa para la cena',
+        extraPrep: ['Saltear 4 calabacitas en medias lunas con ajo y guardar en un tóper (se calientan en la noche)'],
+      }),
     },
     Miércoles: {
       comida: {
-        nombre: 'Milanesa de pollo con ensalada, pan y arroz con chícharos',
-        descripcion: 'Milanesa de pollo con ensalada de zanahoria, jitomate y pepino. Pan en rebanadas y el arroz con chícharos de ayer. Cocinar también frijoles negros de olla: son para la cena.',
-        plato: { carbo: 'Pan, arroz', proteina: 'Pollo', verdura: 'Zanahoria, jitomate, pepino, chícharos' },
+        nombre: 'Milanesa de pollo con arroz con chícharos y ensalada',
+        descripcion: 'Milanesa de pollo empanizada (al horno o con poca grasa), arroz con chícharos y ensalada de jitomate, pepino y zanahoria. Pan.',
+        plato: { carbo: 'Arroz, pan', proteina: 'Pollo', verdura: 'Chícharos, jitomate, pepino, zanahoria' },
         proteina: 'pollo',
-        legumbre: 'frijoles',
-        remojo: true,
-        paraAdri: 'Apartar 1 milanesa para la cena de Adri',
       },
-      cena: {
-        nombre: 'Cena ligera: camote con chili de frijoles negros',
-        descripcion: 'Camote (patata dolce) con chili de frijoles negros (los de la comida), jitomate y pimiento, en el Bimby. Sin chile: picante aparte para los grandes. Adri: la milanesa del mediodía.',
-        plato: { carbo: 'Camote', proteina: 'Frijoles negros', verdura: 'Jitomate, pimiento, cebolla' },
-        proteina: 'legumbres',
-        legumbre: 'frijoles',
-        sobrante: true,
-        ligera: true,
-        adri: 'La milanesa que apartaron al mediodía + un poco de camote',
-        proteinaAdri: 'pollo',
-        receta: { fuente: 'Bimby', nombre: 'Patate dolci e chili di fagioli neri', link: 'https://cookidoo.it/recipes/recipe/it-IT/r699974' },
-        prep: [
-          'Apartar 2 tazas de frijoles negros de la comida, escurridos',
-          'Pelar y cortar en cubos 2 camotes',
-          'Picar 1 cebolla, 1 pimiento y 2 jitomates',
-        ],
-      },
+      cena: cena({
+        nombre: 'Cuscús con tiras de milanesa y ensalada',
+        descripcion: 'Cuscús (se hace en 5 minutos con agua caliente) con la milanesa de la comida en tiras y ensalada.',
+        grano: 'Cuscús',
+        proteinaTxt: 'Milanesa de pollo (de la comida)',
+        proteina: 'pollo',
+        apartar: 'Hacer el doble de milanesas: apartar 4 para la cena',
+      }),
     },
     Jueves: {
       comida: {
-        nombre: 'Pollo en salsa verde con calabacitas y papas',
-        descripcion: 'Piezas de pollo en salsa de tomate verde con calabacitas y papas. Con arroz y tortillas.',
-        plato: { carbo: 'Arroz, papa, tortillas', proteina: 'Pollo', verdura: 'Calabacitas, tomate verde' },
-        proteina: 'pollo',
-        paraAdri: POLLO_SIN_SALSA,
+        nombre: 'Picadillo de res con papa, zanahoria y chícharos, arroz y tortillas',
+        descripcion: 'Carne molida de res guisada con jitomate, papa, zanahoria y chícharos en cubitos. Arroz blanco y tortillas.',
+        plato: { carbo: 'Arroz, papa, tortillas', proteina: 'Res', verdura: 'Zanahoria, chícharos, jitomate' },
+        proteina: 'res',
       },
-      cena: {
-        nombre: 'Cena ligera: crema de brócoli y quesadillas de queso panela',
-        descripcion: 'Crema de brócoli y papa en el Bimby, con quesadillas de queso panela. Adri: el pollo sin salsa del mediodía.',
-        plato: { carbo: 'Tortillas, papa', proteina: 'Queso panela', verdura: 'Brócoli' },
-        proteina: 'queso',
-        ligera: true,
-        adri: 'Pollo sin salsa que apartaron al mediodía + crema y quesadilla',
-        proteinaAdri: 'pollo',
-        prep: [
-          'Lavar el brócoli y cortarlo en floretes',
-          'Pelar y cortar en trozos 2 papas',
-          'Picar media cebolla',
-        ],
-      },
+      cena: cena({
+        nombre: 'Cebada con picadillo y ensalada',
+        descripcion: 'Cebada perla con el picadillo de la comida y ensalada.',
+        grano: 'Cebada perla',
+        proteinaTxt: 'Picadillo de res (de la comida)',
+        proteina: 'res',
+        apartar: 'Hacer el doble de picadillo: apartar la mitad para la cena',
+      }),
     },
     Viernes: {
       comida: {
-        nombre: 'Enfrijoladas con queso fresco y ensalada de nopales',
-        descripcion: 'Tortillas bañadas en salsa de frijol negro, con queso fresco y crema. Ensalada de nopales con jitomate y cebolla.',
-        plato: { carbo: 'Tortillas', proteina: 'Frijoles negros + queso', verdura: 'Nopales, jitomate' },
+        nombre: 'Pimientos rellenos de arroz, frijoles negros y queso, con ensalada de nopales',
+        descripcion: 'Pimientos rellenos de arroz, frijoles negros machacados y queso oaxaca, gratinados al horno. Ensalada de nopales con jitomate y cebolla.',
+        plato: { carbo: 'Arroz', proteina: 'Frijoles negros + queso', verdura: 'Pimiento, nopales, jitomate' },
         proteina: 'legumbres',
         legumbre: 'frijoles',
         remojo: true,
@@ -152,121 +148,94 @@ export const MENUS = {
   2: {
     Lunes: {
       comida: {
-        nombre: 'Pollo al horno con papas, zanahorias y salsa verde',
-        descripcion: 'Pollo al horno con papas y zanahorias asadas, salsa verde de tomatillo aparte y tortillas.',
-        plato: { carbo: 'Papas, tortillas', proteina: 'Pollo', verdura: 'Zanahorias, tomate verde' },
-        proteina: 'pollo',
-        paraAdri: POLLO_SIN_SALSA,
-      },
-      cena: {
-        nombre: 'Cena ligera: crema de lentejas y verduras con pan tostado',
-        descripcion: 'Sopa de lentejas con zanahoria, apio, papa y jitomate, licuada en crema (las lentejas no se ven). Con pan tostado.',
-        plato: { carbo: 'Pan, papa', proteina: 'Lentejas', verdura: 'Zanahoria, apio, jitomate' },
+        nombre: 'Hamburguesitas de lentejas y zanahoria con puré de papa y brócoli',
+        descripcion: 'Hamburguesitas de lentejas con zanahoria rallada y avena (no se ven las lentejas), al horno o a la plancha. Puré de papa y brócoli al vapor.',
+        plato: { carbo: 'Puré de papa', proteina: 'Lentejas', verdura: 'Brócoli, zanahoria' },
         proteina: 'legumbres',
         legumbre: 'lentejas',
         remojo: true,
-        ligera: true,
-        adri: 'Si no quiere la crema: el pollo sin salsa del mediodía con pan tostado',
-        receta: { fuente: 'Cucina Botanica', nombre: 'Zuppa di lenticchie e verdure (licuarla al final)', link: 'https://www.cucinabotanica.com/ricette/zuppa-di-lenticchie-e-verdure/' },
-        prep: [
-          'Escurrir las lentejas que se remojaron en la noche',
-          'Picar 1 cebolla, 2 zanahorias, 1 rama de apio y 1 papa en cubitos',
-          'Picar 2 jitomates',
-        ],
       },
+      cena: cena({
+        nombre: 'Quinoa con hamburguesitas de lentejas y ensalada',
+        descripcion: 'Quinoa con las hamburguesitas de la comida y ensalada.',
+        grano: 'Quinoa',
+        proteinaTxt: 'Hamburguesitas de lentejas (de la comida)',
+        proteina: 'legumbres',
+        legumbre: 'lentejas',
+        apartar: 'Hacer el doble de hamburguesitas: apartar la mitad para la cena',
+      }),
     },
     Martes: {
       comida: {
         nombre: 'Tacos de pollo deshebrado con frijoles de olla',
-        descripcion: 'Pollo cocido y deshebrado en tortillas, con lechuga, jitomate y aguacate. Frijoles negros de olla aparte. Todo lo cocina Yola. Cocinar doble de frijoles: el jueves se usan en la cena.',
+        descripcion: 'Pollo cocido y deshebrado, en tacos con lechuga, jitomate y aguacate. Frijoles negros de olla. Todo lo cocina Yola.',
         plato: { carbo: 'Tortillas', proteina: 'Pollo + frijoles negros', verdura: 'Lechuga, jitomate, aguacate' },
         proteina: 'pollo',
         legumbre: 'frijoles',
         remojo: true,
-        paraAdri: 'Apartar un poco de pollo deshebrado (sin salsa) para la cena de Adri',
       },
-      cena: {
-        nombre: 'Cena ligera: pasta con chícharos y queso, calabacitas salteadas',
-        descripcion: 'Pasta con crema de chícharos y queso parmesano. Calabacitas salteadas de guarnición.',
-        plato: { carbo: 'Pasta', proteina: 'Chícharos + queso', verdura: 'Chícharos, calabacitas' },
-        proteina: 'legumbres',
-        legumbre: 'chicharos',
-        ligera: true,
-        adri: 'Pasta con chícharos + el pollo deshebrado del mediodía',
-        proteinaAdri: 'pollo',
-        receta: { fuente: 'Cucina Botanica', nombre: 'Pasta ai piselli', link: 'https://www.cucinabotanica.com/ricette/pasta-ai-piselli/' },
-        prep: [
-          'Sacar 400 g de chícharos congelados',
-          'Picar 1 cebolla',
-          'Lavar y cortar en rodajas 3 calabacitas',
-          'Rallar el queso parmesano',
-        ],
-      },
+      cena: cena({
+        nombre: 'Arroz integral con pollo deshebrado, frijoles y ensalada',
+        descripcion: 'Bowl: arroz integral, el pollo deshebrado y los frijoles de la comida, aguacate y ensalada.',
+        grano: 'Arroz integral',
+        proteinaTxt: 'Pollo + frijoles (de la comida)',
+        proteina: 'pollo',
+        apartar: 'Cocer el doble de pollo: apartar 2 tazas de pollo deshebrado SIN salsa y 1 taza de frijoles para la cena',
+      }),
     },
     Miércoles: {
       comida: {
-        nombre: 'Albóndigas de lentejas en salsa de jitomate con arroz y ejotes',
-        descripcion: 'Albóndigas de lentejas al horno en salsa de jitomate. Con arroz y ejotes. Las lentejas no se ven.',
-        plato: { carbo: 'Arroz', proteina: 'Lentejas', verdura: 'Ejotes, jitomate' },
+        nombre: 'Tortitas de arroz y frijoles negros con calabacitas y elote',
+        descripcion: 'Tortitas (hamburguesitas) de arroz y frijoles negros al horno, con calabacitas y elote salteados. Tortillas.',
+        plato: { carbo: 'Arroz, tortillas', proteina: 'Frijoles negros', verdura: 'Calabacitas, elote' },
         proteina: 'legumbres',
-        legumbre: 'lentejas',
+        legumbre: 'frijoles',
         remojo: true,
-        receta: { fuente: 'Cucina Botanica', nombre: 'Polpette di lenticchie al sugo', link: 'https://www.cucinabotanica.com/ricette/polpette-di-lenticchie-al-sugo/' },
+        receta: { fuente: 'Cucina Botanica', nombre: 'Burger di riso e fagioli neri', link: 'https://www.cucinabotanica.com/ricette/burger-di-riso-e-fagioli-neri-vegan-e-senza-glutine/' },
       },
-      cena: {
-        nombre: 'Pollo al Varoma con papas y verduras',
-        descripcion: 'Pechuga, papas, zanahorias, calabacitas y chícharos al vapor en el Bimby, con salsa suave de pimiento.',
-        plato: { carbo: 'Papas', proteina: 'Pollo', verdura: 'Zanahoria, calabacita, chícharos' },
-        proteina: 'pollo',
-        receta: { fuente: 'Bimby', nombre: 'Pollo al Varoma con verdure e salsa ai peperoni', link: 'https://cookidoo.it/recipes/recipe/it-IT/r338926' },
-        prep: [
-          'Pelar y cortar en cubos 4 papas y 3 zanahorias',
-          'Lavar y cortar en rodajas 2 calabacitas',
-          'Cortar la pechuga en tiras y guardarla tapada en el refri',
-          'Lavar y cortar en tiras 1 pimiento rojo',
-        ],
-      },
+      cena: cena({
+        nombre: 'Farro con tortitas de frijol y ensalada',
+        descripcion: 'Farro con las tortitas de frijol de la comida y ensalada.',
+        grano: 'Farro',
+        proteinaTxt: 'Tortitas de frijol (de la comida)',
+        proteina: 'legumbres',
+        legumbre: 'frijoles',
+        apartar: 'Hacer el doble de tortitas: apartar la mitad para la cena',
+      }),
     },
     Jueves: {
       comida: {
         nombre: 'Bistec en salsa de jitomate con papas y calabacitas',
-        descripcion: 'Bistec de res en salsa de jitomate con papas y calabacitas. Con arroz y tortillas. (Carne roja de la semana)',
+        descripcion: 'Bistec de res en salsa de jitomate con papas y calabacitas. Arroz y tortillas.',
         plato: { carbo: 'Arroz, papa', proteina: 'Res', verdura: 'Calabacitas, jitomate' },
         proteina: 'res',
       },
-      cena: {
-        nombre: 'Cena ligera: hamburguesas de arroz y frijoles negros con ensalada',
-        descripcion: 'Hamburguesas de frijoles negros y arroz (las dos cosas del martes) al horno, con ensalada y camote al horno.',
-        plato: { carbo: 'Arroz, camote', proteina: 'Frijoles negros', verdura: 'Lechuga, jitomate' },
-        proteina: 'legumbres',
-        legumbre: 'frijoles',
-        sobrante: true,
-        ligera: true,
-        receta: { fuente: 'Cucina Botanica', nombre: 'Burger di riso e fagioli neri', link: 'https://www.cucinabotanica.com/ricette/burger-di-riso-e-fagioli-neri-vegan-e-senza-glutine/' },
-        prep: [
-          'Apartar 350 g de frijoles negros del martes, bien escurridos',
-          'Apartar 200 g de arroz cocido',
-          'Picar finito 1 cebolla',
-          'Pelar y cortar en gajos 2 camotes',
-          'Lavar la lechuga',
-        ],
-      },
+      cena: cena({
+        nombre: 'Cuscús con tiras de bistec y verduras salteadas',
+        descripcion: 'Cuscús con el bistec de la comida en tiras y pimiento y calabacita salteados.',
+        grano: 'Cuscús',
+        proteinaTxt: 'Bistec de res (de la comida)',
+        verdura: 'Pimiento, calabacita',
+        proteina: 'res',
+        ensalada: false,
+        apartar: 'Cocinar el doble de bistec: apartar la mitad (un pedazo sin salsa para Adri)',
+        extraPrep: ['Saltear 1 pimiento y 2 calabacitas en tiras y guardar en un tóper'],
+      }),
     },
     Viernes: {
       comida: {
-        nombre: 'Garbanzos guisados con espinacas y zanahoria',
-        descripcion: 'Garbanzos con jitomate, zanahoria y espinacas. Con arroz y tortillas.',
-        plato: { carbo: 'Arroz, tortillas', proteina: 'Garbanzos', verdura: 'Espinacas, zanahoria, jitomate' },
-        proteina: 'legumbres',
-        legumbre: 'garbanzos',
-        remojo: true,
+        nombre: 'Pollo en salsa verde con calabacitas y papas',
+        descripcion: 'Piezas de pollo en salsa de tomate verde con calabacitas y papas. Arroz y tortillas.',
+        plato: { carbo: 'Arroz, papa, tortillas', proteina: 'Pollo', verdura: 'Calabacitas, tomate verde' },
+        proteina: 'pollo',
+        paraAdri: POLLO_SIN_SALSA,
       },
       cena: {
         nombre: 'Salmón al vapor con puré de brócoli y papas',
         descripcion: 'Salmón al vapor con puré de brócoli y papas, todo en el Bimby. (Pescado de la semana)',
         plato: { carbo: 'Papas', proteina: 'Salmón', verdura: 'Brócoli' },
         proteina: 'pescado',
-        receta: { fuente: 'Bimby', nombre: 'Salmone al vapore con purea di broccoli e patate', link: 'https://cookidoo.it/recipes/recipe/it-IT/r829531' },
+        receta: { fuente: 'Bimby', nombre: 'Salmone con purea di broccoli e patate', link: 'https://cookidoo.it/recipes/recipe/it-IT/r829531' },
         prep: [
           'Lavar el brócoli y cortarlo en floretes',
           'Pelar y cortar en trozos 3 papas',
@@ -277,115 +246,106 @@ export const MENUS = {
     },
   },
 
+  // Semana 3 ajustada al súper del 8 de diciembre (sin jitomate: ensalada de pepino, zanahoria y lechuga)
   3: {
     Lunes: {
       comida: {
-        nombre: 'Frijoles negros de olla con arroz y calabacitas con elote',
-        descripcion: 'Frijoles negros de olla, arroz, calabacitas con elote y jitomate, tortillas.',
-        plato: { carbo: 'Arroz, elote, tortillas', proteina: 'Frijoles negros', verdura: 'Calabacitas, jitomate' },
-        proteina: 'legumbres',
-        legumbre: 'frijoles',
-        remojo: true,
-      },
-      cena: {
-        nombre: 'Arroz con pollo y verduras',
-        descripcion: 'Arroz con pollo, zanahorias y chícharos, todo en el Bimby.',
-        plato: { carbo: 'Arroz', proteina: 'Pollo', verdura: 'Zanahoria, chícharos' },
-        proteina: 'pollo',
-        receta: { fuente: 'Bimby', nombre: 'Riso con pollo e verdure', link: 'https://cookidoo.it/recipes/recipe/it-IT/r92575' },
-        prep: [
-          'Cortar la pechuga en cubitos y guardarla tapada en el refri',
-          'Pelar y cortar en cubitos 2 zanahorias',
-          'Sacar los chícharos congelados',
-        ],
-      },
-    },
-    Martes: {
-      comida: {
-        nombre: 'Pollo a la jardinera',
-        descripcion: 'Pollo guisado en jitomate con zanahoria, chícharos y papa. Con arroz y tortillas.',
-        plato: { carbo: 'Arroz, papa', proteina: 'Pollo', verdura: 'Zanahoria, chícharos, jitomate' },
-        proteina: 'pollo',
-        paraAdri: POLLO_SIN_SALSA,
-      },
-      cena: {
-        nombre: 'Cena ligera: crema de calabaza con pan tostado y queso panela',
-        descripcion: 'Crema dorada de calabaza y zanahoria, con pan tostado y queso panela.',
-        plato: { carbo: 'Pan tostado', proteina: 'Queso panela', verdura: 'Calabaza, zanahoria' },
-        proteina: 'queso',
-        ligera: true,
-        adri: 'Pollo sin salsa que apartaron al mediodía + crema y pan',
-        proteinaAdri: 'pollo',
-        receta: { fuente: 'Cucina Botanica', nombre: 'Golden soup', link: 'https://www.cucinabotanica.com/ricette/golden-soup/' },
-        prep: [
-          'Pelar y cortar en cubos 1 kg de calabaza',
-          'Pelar y cortar 2 zanahorias',
-          'Picar 1 cebolla y un trocito de jengibre',
-        ],
-      },
-    },
-    Miércoles: {
-      comida: {
-        nombre: 'Caldo de res con verduras',
-        descripcion: 'Chambarete en caldo con zanahoria, papa, calabacita, elote y cilantro. Con arroz, tortillas y limón. (Carne roja de la semana)',
+        nombre: 'Caldo de chambarete con verduras y arroz',
+        descripcion: 'Caldo de chambarete de res con zanahoria, calabacita, papa y elote. Arroz y tortillas.',
         plato: { carbo: 'Arroz, papa, elote', proteina: 'Res', verdura: 'Zanahoria, calabacita' },
         proteina: 'res',
       },
-      cena: {
-        nombre: 'Cena ligera: pasta al ragù de lentejas',
-        descripcion: 'Pasta con ragù de lentejas y calabacita rallada en el sugo. Cocer doble de lentejas: el jueves se usan en la comida.',
-        plato: { carbo: 'Pasta', proteina: 'Lentejas', verdura: 'Calabacita, zanahoria, jitomate' },
+      cena: cena({
+        nombre: 'Farro con chambarete deshebrado y ensalada',
+        descripcion: 'Farro con la carne del caldo deshebrada y ensalada.',
+        grano: 'Farro',
+        proteinaTxt: 'Chambarete (de la comida)',
+        proteina: 'res',
+        apartar: 'Apartar la mitad de la carne del caldo, deshebrada, para la cena',
+      }),
+    },
+    Martes: {
+      comida: {
+        nombre: 'Tortitas de espinacas y queso con arroz y frijoles de olla',
+        descripcion: 'Tortitas de espinacas con queso, en caldillo suave. Arroz blanco y frijoles negros de olla.',
+        plato: { carbo: 'Arroz', proteina: 'Queso + frijoles negros', verdura: 'Espinacas' },
+        proteina: 'queso',
+        legumbre: 'frijoles',
+      },
+      cena: cena({
+        nombre: 'Quinoa con tortitas de espinacas, frijoles y ensalada',
+        descripcion: 'Quinoa con las tortitas de espinacas y los frijoles de la comida, y ensalada de pepino, zanahoria y lechuga.',
+        grano: 'Quinoa',
+        proteinaTxt: 'Tortitas + frijoles (de la comida)',
+        verdura: 'Pepino, zanahoria, lechuga',
+        proteina: 'legumbres',
+        legumbre: 'frijoles',
+        ensalada: false,
+        apartar: 'Hacer el doble de tortitas: apartar la mitad y 1 taza de frijoles para la cena',
+        extraPrep: ['Ensalada: pepino en medias lunas finas, zanahoria en tiras con el pelador y lechuga lavada. En un tóper en el refri, sin aliñar'],
+      }),
+    },
+    Miércoles: {
+      comida: {
+        nombre: 'Hamburguesitas de lentejas y zanahoria con arroz y brócoli',
+        descripcion: 'Hamburguesitas de lentejas con zanahoria rallada, cebolla y avena (no se ven las lentejas), a la plancha. Arroz blanco y brócoli al vapor.',
+        plato: { carbo: 'Arroz', proteina: 'Lentejas', verdura: 'Brócoli, zanahoria' },
         proteina: 'legumbres',
         legumbre: 'lentejas',
         remojo: true,
-        ligera: true,
-        receta: { fuente: 'Cucina Botanica', nombre: 'Pasta al ragù di lenticchie', link: 'https://www.cucinabotanica.com/ricette/pasta-al-rag%C3%B9-di-lenticchie/' },
-        prep: [
-          'Cocer en olla exprés 500 g de lentejas remojadas (la mitad es para el jueves)',
-          'Picar finito 1 cebolla, 1 zanahoria y 1 rama de apio (soffritto)',
-          'Rallar 1 calabacita',
-        ],
       },
+      cena: cena({
+        nombre: 'Farro con hamburguesitas de lentejas y ensalada de pepino',
+        descripcion: 'Farro con las hamburguesitas de la comida y ensalada de pepino, zanahoria y lechuga.',
+        grano: 'Farro',
+        proteinaTxt: 'Hamburguesitas de lentejas (de la comida)',
+        verdura: 'Pepino, zanahoria, lechuga',
+        proteina: 'legumbres',
+        legumbre: 'lentejas',
+        ensalada: false,
+        apartar: 'Hacer el doble de hamburguesitas: apartar la mitad para la cena',
+        extraPrep: ['Ensalada: pepino en medias lunas finas, zanahoria en tiras con el pelador y lechuga lavada. En un tóper en el refri, sin aliñar'],
+      }),
     },
     Jueves: {
       comida: {
-        nombre: 'Hamburguesitas de lentejas con puré de papa y ejotes',
-        descripcion: 'Hamburguesitas de lentejas (las del miércoles) al horno, con puré de papa y ejotes. Las lentejas no se ven.',
-        plato: { carbo: 'Puré de papa', proteina: 'Lentejas', verdura: 'Ejotes' },
+        nombre: 'Frijoles refritos con queso panela asado, nopales y arroz verde',
+        descripcion: 'Frijoles negros refritos, queso panela a la plancha, nopales asados y arroz verde (licuado con espinaca). Tortillas.',
+        plato: { carbo: 'Arroz, tortillas', proteina: 'Frijoles negros + panela', verdura: 'Nopales, espinaca' },
         proteina: 'legumbres',
-        legumbre: 'lentejas',
-        sobrante: true,
+        legumbre: 'frijoles',
+        remojo: true,
       },
-      cena: {
-        nombre: 'Pollo con verduras salteadas y arroz',
-        descripcion: 'Pechuga con pimiento, cebolla y zanahoria, en el Bimby. Con arroz.',
-        plato: { carbo: 'Arroz', proteina: 'Pollo', verdura: 'Pimiento, zanahoria, cebolla' },
-        proteina: 'pollo',
-        receta: { fuente: 'Bimby', nombre: 'Petto di pollo e verdure insaporite', link: 'https://cookidoo.it/recipes/recipe/it-IT/r761403' },
-        prep: [
-          'Cortar la pechuga en tiras y guardarla tapada en el refri',
-          'Lavar y cortar en tiras 2 pimientos, 1 cebolla morada y 1 zanahoria',
-          'Lavar el arroz',
-        ],
-      },
+      cena: cena({
+        nombre: 'Quinoa con frijoles, panela y verduras salteadas',
+        descripcion: 'Quinoa con los frijoles y el panela de la comida, y calabacita, pimiento y berenjena salteados.',
+        grano: 'Quinoa',
+        proteinaTxt: 'Frijoles + panela (de la comida)',
+        verdura: 'Calabacita, pimiento, berenjena',
+        proteina: 'legumbres',
+        legumbre: 'frijoles',
+        ensalada: false,
+        apartar: 'Apartar 2 tazas de frijoles y medio queso panela para la cena',
+        extraPrep: ['Saltear 1 calabacita, 1 pimiento y media berenjena en cubitos y guardar en un tóper'],
+      }),
     },
     Viernes: {
       comida: {
-        nombre: 'Tacos dorados de frijol negro con sopa de fideo y verduras',
-        descripcion: 'Tacos dorados rellenos de frijol negro, con lechuga, jitomate y crema. Sopa de fideo con zanahoria y calabacita.',
-        plato: { carbo: 'Tortillas, fideo', proteina: 'Frijoles negros', verdura: 'Lechuga, jitomate, zanahoria, calabacita' },
+        nombre: 'Berenjena y calabacita gratinadas con ragù de lentejas y arroz',
+        descripcion: 'Capas de berenjena y calabacita al horno con ragù de lentejas (lentejas con passata, zanahoria y apio, no se ven) y queso oaxaca gratinado. Arroz blanco.',
+        plato: { carbo: 'Arroz', proteina: 'Lentejas + queso', verdura: 'Berenjena, calabacita, zanahoria' },
         proteina: 'legumbres',
-        legumbre: 'frijoles',
+        legumbre: 'lentejas',
         remojo: true,
       },
       cena: {
         nombre: 'Salmón al Varoma con verduras y arroz',
         descripcion: 'Filetes de salmón al vapor con verduras, todo en el Bimby. Con arroz. (Pescado de la semana)',
-        plato: { carbo: 'Arroz', proteina: 'Salmón', verdura: 'Zanahoria, calabacita, ejotes' },
+        plato: { carbo: 'Arroz', proteina: 'Salmón', verdura: 'Zanahoria, calabacita, brócoli' },
         proteina: 'pescado',
         receta: { fuente: 'Bimby', nombre: 'Filetti di salmone al Varoma con contorno di verdure', link: 'https://cookidoo.it/recipes/recipe/it-IT/r655277' },
         prep: [
-          'Lavar y cortar 2 zanahorias, 2 calabacitas y un puño de ejotes',
+          'Lavar y cortar 2 zanahorias, 1 calabacita y unos floretes de brócoli',
           'Lavar el arroz',
           'Revisar que el salmón esté descongelado y sin espinas',
         ],
