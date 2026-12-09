@@ -30,7 +30,14 @@ const POLLO_SIN_SALSA = 'Apartar pollo SIN salsa para Adri (para la cena)'
 const ENSALADA = 'Ensalada: jitomate y pepino en medias lunas finas, zanahoria en tiras con el pelador. En un tóper en el refri, sin aliñar'
 const ENSALADA_PLATO = 'Ensalada de jitomate, pepino y zanahoria'
 
-const cocer = (grano) => `Cocer ${grano} (2 tazas en seco), dejar enfriar y guardar tapado en el refri`
+const COMO_COCER = {
+  quinoa: 'Quinoa: enjuagar 2 tazas en un colador, cocer con 4 tazas de agua y poquita sal, tapada a fuego bajo 15 min. Dejar enfriar y guardar tapada en el refri',
+  farro: 'Farro: enjuagar 2 tazas y cocer en una olla grande de agua hirviendo con poquita sal 25–30 min (que quede suave pero entero, como arroz al dente). Escurrir, un chorrito de aceite de oliva y guardar en el refri',
+  'cuscús': 'Cuscús: NO se cuece ahora. En la cena: 2 tazas de cuscús + 2 tazas de agua hirviendo + 1 cucharada de aceite de oliva, tapar 5 min y separar con un tenedor',
+  'cebada perla': 'Cebada perla: enjuagar 2 tazas y cocer en agua hirviendo con poquita sal 35–40 min. Escurrir, un chorrito de aceite de oliva y guardar en el refri',
+  'arroz integral': 'Arroz integral: enjuagar 2 tazas, cocer con 5 tazas de agua tapado a fuego bajo 40 min. Guardar en el refri',
+}
+const cocer = (grano) => COMO_COCER[grano] || `Cocer ${grano} (2 tazas en seco) y guardar tapado en el refri`
 
 // Cena "de sobras": cereal + la proteína de la comida + ensalada o verdura dejada lista
 function cena({ nombre, descripcion, grano, granoPrep, proteinaTxt, verdura, proteina, legumbre, apartar, extraPrep = [], ensalada = true, franci }) {
@@ -70,6 +77,14 @@ export const MENUS = {
       comida: {
         nombre: 'Albóndigas de lentejas en salsa de jitomate con arroz y ejotes',
         descripcion: 'Albóndigas de lentejas (no se ven las lentejas) en salsa suave de jitomate. Arroz blanco y ejotes al vapor.',
+        pasos: [
+          'Cocer las lentejas remojadas en agua sin sal 20–25 min, hasta que estén muy suaves. Escurrir MUY bien',
+          'Licuar o machacar las lentejas con ½ cebolla, 1 diente de ajo, 1 zanahoria rallada, perejil y 1 taza de pan molido, hasta tener una masa que se pueda formar (si está aguada, más pan molido)',
+          'Formar bolitas del tamaño de una nuez (el doble: la mitad es para la cena)',
+          'Hornear en charola con papel y un poco de aceite a 200 °C 20 min, voltear a la mitad',
+          'Salsa (es salsa italiana, NO salsa mexicana): sofreír ½ cebolla picada en aceite de oliva 5 min, agregar 1 botella de passata (puré de jitomate italiano) y hojas de albahaca, cocinar 15 min a fuego bajo. Sin chile, sin comino',
+          'Meter las albóndigas en la salsa y dejar 5 min a fuego bajo',
+        ],
         plato: { carbo: 'Arroz', proteina: 'Lentejas', verdura: 'Ejotes, jitomate' },
         proteina: 'legumbres',
         legumbre: 'lentejas',
@@ -125,14 +140,27 @@ export const MENUS = {
       comida: {
         nombre: 'Pimientos rellenos de arroz, frijoles negros y queso, con ensalada de nopales',
         descripcion: 'Pimientos rellenos de arroz, frijoles negros machacados y queso oaxaca, gratinados al horno. Ensalada de nopales con jitomate y cebolla.',
+        pasos: [
+          'Cortar los pimientos a la mitad a lo largo y quitar semillas',
+          'Mezclar 2 tazas de arroz cocido, 2 tazas de frijoles negros machacados y la mitad del queso oaxaca deshebrado',
+          'Rellenar los pimientos y poner el resto del queso encima',
+          'Hornear a 200 °C 25 min, hasta que el pimiento esté suave y el queso dorado',
+        ],
         plato: { carbo: 'Arroz', proteina: 'Frijoles negros + queso', verdura: 'Pimiento, nopales, jitomate' },
         proteina: 'legumbres',
         legumbre: 'frijoles',
         remojo: true,
       },
       cena: {
-        nombre: 'Viernes especial: salmón glaseado con naranja, miel y jengibre, arroz jazmín, brócoli y almendras',
-        descripcion: 'Salmón al horno glaseado con jugo de naranja, miel, jengibre y ajo (sin soya), arroz jazmín, brócoli salteado y almendras fileteadas tostadas. Lo cocinamos en familia. (Pescado de la semana)',
+        nombre: 'Viernes especial: salmón glaseado con naranja y jengibre, arroz jazmín, brócoli y almendras',
+        descripcion: 'Salmón al horno glaseado con jugo de naranja, jengibre y ajo, arroz jazmín, brócoli salteado y almendras fileteadas tostadas. Lo cocinamos en familia. (Pescado de la semana)',
+        pasos: [
+          'Glaseado: jugo de 3 naranjas, 1 cucharadita de jengibre rallado y 1 ajo rallado en una sartén; hervir a fuego medio 8–10 min hasta que espese como jarabe (si no espesa: ½ cucharadita de maicena disuelta en agua)',
+          'Salmón en charola con papel, barnizar con la mitad del glaseado, hornear a 200 °C 12–15 min; a la mitad barnizar otra vez',
+          'Arroz jazmín: 2 tazas enjuagadas + 3 tazas de agua, tapado a fuego bajo 12 min, reposar 5 min',
+          'Brócoli en floretes salteado 5 min con aceite de oliva y ajo',
+          'Tostar en seco 2 puños de almendras fileteadas 2 min y espolvorear encima',
+        ],
         plato: { carbo: 'Arroz jazmín', proteina: 'Salmón', verdura: 'Brócoli, cebollín' },
         proteina: 'pescado',
         especial: true,
@@ -150,6 +178,13 @@ export const MENUS = {
       comida: {
         nombre: 'Hamburguesitas de lentejas y zanahoria con puré de papa y brócoli',
         descripcion: 'Hamburguesitas de lentejas con zanahoria rallada y avena (no se ven las lentejas), al horno o a la plancha. Puré de papa y brócoli al vapor.',
+        pasos: [
+          'Cocer las lentejas remojadas en agua sin sal 20–25 min, hasta que estén muy suaves. Escurrir MUY bien',
+          'Machacar con el machacador de papas junto con 2 zanahorias ralladas, ½ cebolla picada muy fina, 1 taza de avena, una pizca de comino y perejil picado',
+          'Si la masa está aguada, agregar más avena o pan molido hasta que se pueda formar con las manos',
+          'Formar hamburguesitas planas del tamaño de la palma (hacer el doble: la mitad es para la cena)',
+          'Cocinar en sartén con poquito aceite 4 min por lado hasta que doren, o al horno a 200 °C 20 min volteando a la mitad',
+        ],
         plato: { carbo: 'Puré de papa', proteina: 'Lentejas', verdura: 'Brócoli, zanahoria' },
         proteina: 'legumbres',
         legumbre: 'lentejas',
@@ -187,6 +222,13 @@ export const MENUS = {
       comida: {
         nombre: 'Tortitas de arroz y frijoles negros con calabacitas y elote',
         descripcion: 'Tortitas (hamburguesitas) de arroz y frijoles negros al horno, con calabacitas y elote salteados. Tortillas.',
+        pasos: [
+          'Machacar 3 tazas de frijoles negros cocidos y MUY escurridos con 2 tazas de arroz cocido',
+          'Agregar ½ cebolla picada muy fina, una pizca de comino, cilantro picado y 3 cucharadas de pan molido, hasta que se pueda formar con las manos',
+          'Formar tortitas planas (el doble: la mitad es para la cena)',
+          'Hornear en charola con papel y poquito aceite a 200 °C 25 min, voltear a la mitad',
+          'Saltear calabacitas en cubitos y granos de elote con poquito aceite y ajo 8 min',
+        ],
         plato: { carbo: 'Arroz, tortillas', proteina: 'Frijoles negros', verdura: 'Calabacitas, elote' },
         proteina: 'legumbres',
         legumbre: 'frijoles',
@@ -233,6 +275,12 @@ export const MENUS = {
       cena: {
         nombre: 'Viernes especial: tacos de salmón a la plancha con col morada, aguacate y salsa de yogurt',
         descripcion: 'Salmón a la plancha con limón y comino, desmenuzado en tortillas de maíz, con col morada y zanahoria en juliana, aguacate y salsa de yogurt con limón y cilantro. Lo armamos en la mesa. (Pescado de la semana)',
+        pasos: [
+          'Salsa: 1 taza de yogurt natural, jugo de 1 limón, cilantro picado y una pizca de sal',
+          'Salmón con limón, comino y aceite de oliva; a la plancha 4 min por lado y desmenuzar con un tenedor (sin espinas)',
+          'Col morada y zanahoria en juliana muy fina con limón',
+          'Calentar tortillas y armar en la mesa: salmón, col, aguacate, salsa de yogurt',
+        ],
         plato: { carbo: 'Tortillas', proteina: 'Salmón', verdura: 'Col morada, zanahoria, aguacate' },
         proteina: 'pescado',
         especial: true,
@@ -288,6 +336,13 @@ export const MENUS = {
       comida: {
         nombre: 'Hamburguesitas de lentejas y zanahoria con arroz y brócoli',
         descripcion: 'Hamburguesitas de lentejas con zanahoria rallada, cebolla y avena (no se ven las lentejas), a la plancha. Arroz blanco y brócoli al vapor.',
+        pasos: [
+          'Cocer las lentejas remojadas en agua sin sal 20–25 min, hasta que estén muy suaves. Escurrir MUY bien',
+          'Machacar con el machacador de papas junto con 2 zanahorias ralladas, ½ cebolla picada muy fina, 1 taza de avena, una pizca de comino y perejil picado',
+          'Si la masa está aguada, agregar más avena o pan molido hasta que se pueda formar con las manos',
+          'Formar hamburguesitas planas del tamaño de la palma (hacer el doble: la mitad es para la cena)',
+          'Cocinar en sartén con poquito aceite 4 min por lado hasta que doren, o al horno a 200 °C 20 min volteando a la mitad',
+        ],
         plato: { carbo: 'Arroz', proteina: 'Lentejas', verdura: 'Brócoli, zanahoria' },
         proteina: 'legumbres',
         legumbre: 'lentejas',
@@ -332,6 +387,13 @@ export const MENUS = {
       comida: {
         nombre: 'Berenjena y calabacita gratinadas con ragù de lentejas y arroz',
         descripcion: 'Capas de berenjena y calabacita al horno con ragù de lentejas (lentejas con passata, zanahoria y apio, no se ven) y queso oaxaca gratinado. Arroz blanco.',
+        pasos: [
+          'Ragù (salsa italiana): picar MUY fino 1 cebolla, 1 zanahoria y 1 rama de apio. Sofreír en aceite de oliva 10 min a fuego bajo',
+          'Agregar las lentejas cocidas y 1 botella de passata (puré de jitomate italiano). Cocinar 20 min a fuego bajo. Pasar un poco la licuadora de mano para que NO se vean las lentejas. Sin chile, sin comino',
+          'Rebanar las berenjenas y calabacitas a lo largo (medio centímetro), barnizar con aceite y hornear a 200 °C 15 min',
+          'En un refractario: capa de ragù, capa de verduras, queso oaxaca deshebrado. Repetir y terminar con ragù y queso',
+          'Hornear a 200 °C 20 min hasta que el queso gratine. Servir con arroz blanco',
+        ],
         plato: { carbo: 'Arroz', proteina: 'Lentejas + queso', verdura: 'Berenjena, calabacita, zanahoria' },
         proteina: 'legumbres',
         legumbre: 'lentejas',
@@ -340,6 +402,12 @@ export const MENUS = {
       cena: {
         nombre: 'Viernes especial: salmón en costra de albahaca y romero con papas al horno y calabacitas',
         descripcion: 'Salmón al horno con costra de pan molido, albahaca, romero, limón y aceite de oliva. Papas al romero y calabacitas al horno. Lo cocinamos en familia. (Pescado de la semana)',
+        pasos: [
+          'Papas en gajos con aceite de oliva y romero, al horno a 200 °C 35–40 min (meterlas primero)',
+          'Costra: picar 1 manojo de albahaca, 1 rama de romero, ralladura de 1 limón, 1 ajo, ½ taza de pan molido y 3 cucharadas de aceite de oliva',
+          'Salmón en charola, cubrir arriba con la costra apretando con los dedos',
+          'Los últimos 15 min: meter el salmón y las calabacitas en rodajas con aceite al horno junto a las papas',
+        ],
         plato: { carbo: 'Papas', proteina: 'Salmón', verdura: 'Calabacitas' },
         proteina: 'pescado',
         especial: true,

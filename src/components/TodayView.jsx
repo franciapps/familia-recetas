@@ -35,6 +35,21 @@ function PlatoBalance({ plato }) {
   )
 }
 
+function Pasos({ pasos, titulo = 'Cómo se hace, paso a paso', color = 'emerald' }) {
+  if (!pasos?.length) return null
+  const c = color === 'indigo'
+    ? 'bg-indigo-50 border-indigo-200 text-indigo-900'
+    : 'bg-emerald-50 border-emerald-200 text-emerald-900'
+  return (
+    <details open className={`mb-3 border rounded-lg p-3 ${c}`}>
+      <summary className="text-xs font-bold uppercase tracking-wide cursor-pointer">👩‍🍳 {titulo}</summary>
+      <ol className="mt-2 text-sm space-y-1.5 list-decimal pl-5">
+        {pasos.map((p) => <li key={p}>{p}</li>)}
+      </ol>
+    </details>
+  )
+}
+
 function People({ label, people, color }) {
   return (
     <div className="mb-3">
@@ -86,10 +101,18 @@ function WeekendView({ week, tareasNoche }) {
                 {g.idee.map((i) => (
                   <li key={i.nome} className="flex gap-2">
                     <span className="text-lg leading-none">{i.emoji}</span>
-                    <div>
-                      <p className="text-sm font-bold text-orange-900">{i.nome} <span className="text-[11px] font-normal text-orange-600">· {i.tempo}</span></p>
-                      <p className="text-xs text-orange-800">{i.testo}</p>
-                    </div>
+                    <details className="flex-1">
+                      <summary className="cursor-pointer list-none">
+                        <p className="text-sm font-bold text-orange-900">{i.nome} <span className="text-[11px] font-normal text-orange-600">· {i.tempo}</span></p>
+                        <p className="text-xs text-orange-800">{i.testo} <span className="underline font-medium">Ricetta ›</span></p>
+                      </summary>
+                      <div className="mt-2 bg-white/70 rounded-lg p-2 text-xs text-orange-900">
+                        <p className="font-semibold mb-1">Ingredienti</p>
+                        <ul className="list-disc pl-4 mb-2 space-y-0.5">{i.ingredienti.map((x) => <li key={x}>{x}</li>)}</ul>
+                        <p className="font-semibold mb-1">Procedimento</p>
+                        <ol className="list-decimal pl-4 space-y-1">{i.passi.map((x) => <li key={x}>{x}</li>)}</ol>
+                      </div>
+                    </details>
                   </li>
                 ))}
               </ul>
@@ -216,6 +239,7 @@ export default function TodayView() {
               <h2 className="text-base font-bold text-gray-900 mb-1">{comida.nombre}</h2>
               <p className="text-sm text-gray-600 mb-3">{comida.descripcion}</p>
               <PlatoBalance plato={comida.plato} />
+              <Pasos pasos={comida.pasos} />
               <People label="Comen hoy:" people={LUNCH_PEOPLE} color="bg-emerald-100 text-emerald-800" />
               {comida.paraAdri && (
                 <p className="mb-3 text-sm bg-amber-50 border border-amber-200 text-amber-900 rounded-lg p-2">🎒 {comida.paraAdri}</p>
@@ -257,6 +281,7 @@ export default function TodayView() {
               <h2 className="text-base font-bold text-gray-900 mb-1">{cena.nombre}</h2>
               <p className="text-sm text-gray-600 mb-3">{cena.descripcion}</p>
               <PlatoBalance plato={cena.plato} />
+              <Pasos pasos={cena.pasos} titulo="Receta" color="indigo" />
 
               {cena.receta && (
                 <a href={cena.receta.link} target="_blank" rel="noopener noreferrer"

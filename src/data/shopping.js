@@ -69,7 +69,7 @@ export const SHOPPING = {
     // Despensa mensual (solo S1)
     { categoria: 'Despensa (cada mes)', articulo: 'Harina de trigo 00', cantidad: '1 kg', precio: 25 },
     { categoria: 'Despensa (cada mes)', articulo: 'Farro', cantidad: '1 kg', precio: 184 },
-    { categoria: 'Despensa (cada 3 sem)', articulo: 'Viernes especial: jengibre, miel, almendras fileteadas, arroz jazmín, 2 naranjas', cantidad: '1 de cada uno', precio: 180 },
+    { categoria: 'Despensa (cada 3 sem)', articulo: 'Viernes especial: jengibre, almendras fileteadas, arroz jazmín, 2 naranjas', cantidad: '1 de cada uno', precio: 180 },
   ],
 
   2: [
@@ -225,7 +225,6 @@ export const PANTRY = [
   { categoria: 'Secos Varios', articulo: 'Piñones (para pesto)', cantidad: '50 g', precio: 80 },
   { categoria: 'Secos Varios', articulo: 'Nueces', cantidad: '200 g', precio: 150 },
   { categoria: 'Secos Varios', articulo: 'Uvetta', cantidad: '200 g', precio: 50 },
-  { categoria: 'Secos Varios', articulo: 'Miele', cantidad: '1 frasco', precio: 80 },
   { categoria: 'Secos Varios', articulo: 'Marmellata', cantidad: '1 frasco', precio: 60 },
   { categoria: 'Secos Varios', articulo: 'Granola Dasavena Chocolate', cantidad: '500 g', precio: 150 },
 ]
