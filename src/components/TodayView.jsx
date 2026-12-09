@@ -2,6 +2,7 @@ import { ShoppingCart, MessageCircle, ExternalLink, ClipboardList, Moon, Scissor
 import { MENUS } from '../data/menus.js'
 import { SHOPPING } from '../data/shopping.js'
 import { CB_WEEKEND } from '../data/cbRecipes.js'
+import { IDEE_WEEKEND } from '../data/weekendIdeas.js'
 import { LUNCH_PEOPLE, DINNER_ALWAYS } from '../data/people.js'
 import { getTomorrow, nightBeforeTasks } from '../utils/menuUtils.js'
 import { getCurrentWeekAndDay, getTodayDateString, isFriday, isMonday } from '../utils/dateUtils.js'
@@ -76,6 +77,25 @@ function WeekendView({ week, tareasNoche }) {
       <div className="px-4 space-y-4 mt-4">
         <NightTasks tareas={tareasNoche} />
         <VerdurasBlock nextWeek={nextWeek} titulo="¿Olvidaste pedir las verduras? 🛒" />
+        <div className="bg-orange-50 border border-orange-200 rounded-xl p-4">
+          <p className="text-xs font-semibold text-orange-700 uppercase tracking-wide mb-2">Idee per il weekend 🍝</p>
+          {IDEE_WEEKEND.map((g) => (
+            <div key={g.gruppo} className="mb-3 last:mb-0">
+              <p className="text-[11px] font-semibold text-orange-600 mb-1">{g.gruppo}</p>
+              <ul className="space-y-2">
+                {g.idee.map((i) => (
+                  <li key={i.nome} className="flex gap-2">
+                    <span className="text-lg leading-none">{i.emoji}</span>
+                    <div>
+                      <p className="text-sm font-bold text-orange-900">{i.nome} <span className="text-[11px] font-normal text-orange-600">· {i.tempo}</span></p>
+                      <p className="text-xs text-orange-800">{i.testo}</p>
+                    </div>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </div>
         {rec && (
           <div className="bg-teal-50 border border-teal-200 rounded-xl p-4 space-y-2">
             <p className="text-xs font-semibold text-teal-700 uppercase tracking-wide">
